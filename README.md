@@ -1,62 +1,36 @@
-# Customer-Behaviour-Analysis-
+# Customer Behaviour Analysis
 
-About This Dataset
-This is a comprehensive Customer Engagement and Churn Analytics Dataset containing behavioral, demographic, and transactional data for 50,000 customers across a global e-commerce/subscription platform. The dataset captures 25 distinct features that provide a 360-degree view of customer interactions and engagement patterns.
+A collection of customer engagement and churn datasets for exploring behavioral, demographic, and transactional data. The repository contains raw, cleaned, and feature-enriched CSV files that can serve as starting points for customer analytics.
 
-Dataset Characteristics
-Records: 50,000 customers
-Features: 25 columns
-Data Types: Mixed (numerical, categorical, object)
-Geographic Coverage: Multiple countries (USA, UK, Germany, Canada, India, Japan, France, Australia)
-Time Period: Captures customer journey from signup through current status
+## Available data
 
-# Architecture  
-customer-behavior-analysis/
-│
-├── README.md
-│
-├── data/
-│   ├── raw/                # NEVER TOUCHED
-│   │   └── customers_raw.csv
-│   │
-│   ├── interim/            # after cleaning
-│   │   └── customers_clean.csv
-│   │
-│   └── processed/          # model / BI ready
-│       └── customers_features.csv
-│
-├── notebooks/
-│   ├── 01_data_understanding.ipynb
-│   ├── 02_data_cleaning.ipynb
-│   ├── 03_feature_engineering.ipynb
-│   ├── 04_eda_visualization.ipynb
-│   ├── 05_modeling_churn.ipynb
-│
-├── sql/
-│   ├── customer_metrics.sql
-│   ├── churn_analysis.sql
-│   └── cohort_analysis.sql
-│
-├── src/                    # reusable code (THIS MAKES YOU PRO)
-│   ├── __init__.py
-│   ├── data_cleaning.py
-│   ├── feature_engineering.py
-│   ├── utils.py
-│
-├── dashboards/
-│   ├── powerbi/
-│   │   └── customer_churn_dashboard.pbix
-│   └── exports/
-│       └── dashboard_screenshots/
-│
-├── reports/
-│   ├── business_report.pdf
-│   ├── insights_summary.md
-│   └── executive_presentation.pptx
-│
-├── configs/
-│   └── config.yaml
-│
-├── requirements.txt
-└── .gitignore
+| File | Description |
+| --- | --- |
+| [customers_raw.csv](Data/customers_raw.csv) | Raw customer data. |
+| [customers_clean.csv](Data/customers_clean.csv) | A cleaned version of the customer data. |
+| [customers_features.csv](Data/customers_features.csv) | A version containing additional customer features. |
 
+The previous project notes describe a dataset of 50,000 customer records with demographic, engagement, and transaction-related fields. The data source, collection method, and license are not documented in this repository; verify them before external reuse or making population-level claims.
+
+## Getting started
+
+Clone the repository and inspect a CSV with Python and pandas:
+
+```bash
+pip install pandas
+```
+
+```python
+import pandas as pd
+
+customers = pd.read_csv("Data/customers_clean.csv")
+print(customers.shape)
+print(customers.head())
+print(customers.info())
+```
+
+Run the Python code from the repository root. Compare the columns in the three files to understand how the versions differ.
+
+## Project status
+
+This repository currently contains the CSV files and this README. The cleaning and feature-engineering code, analysis notebooks, SQL queries, dashboards, and reports are not included, so the transformations cannot be reproduced from the repository alone.
