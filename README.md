@@ -31,6 +31,23 @@ print(customers.info())
 
 Run the Python code from the repository root. Compare the columns in the three files to understand how the versions differ.
 
+## Compare CSV quality
+
+Run this command from the repository root with Python 3:
+
+```bash
+python csv_quality.py
+```
+
+The command prints aggregate counts for each file without displaying column names
+or customer records. Row counts exclude the header. Empty and whitespace-only
+fields count as blank when the row has the expected number of fields. Rows with
+too few or too many fields are counted separately. The command exits with status
+1 if any file cannot be read or parsed, has an invalid header, or has rows with
+the wrong number of fields.
+
+Run the synthetic tests with `python -m unittest discover -s tests`.
+
 ## Project status
 
-This repository currently contains the CSV files and this README. The cleaning and feature-engineering code, analysis notebooks, SQL queries, dashboards, and reports are not included, so the transformations cannot be reproduced from the repository alone.
+This repository currently contains the CSV files, a CSV quality summary, and this README. The cleaning and feature-engineering code, analysis notebooks, SQL queries, dashboards, and reports are not included, so the transformations cannot be reproduced from the repository alone.
